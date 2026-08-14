@@ -14,27 +14,27 @@
   "main": "./dist/extension.js",
   "scripts": {
     "vscode:prepublish": "pnpm run package",
-    "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+    "compile": "pnpm run type-check && pnpm run lint && node esbuild.js",
     "watch": "pnpm-run-all -p watch:*",
     "watch:esbuild": "node esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
-    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
-    "check-types": "tsc --noEmit",
+    "package": "pnpm run type-check && pnpm run lint && node esbuild.js --production",
+    "type-check": "tsc --noEmit",
     "lint": "oxlint -c oxlint.json src",
     "format": "oxfmt src",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@types/node": "25.5.0",
-    "@types/vscode": "1.110.0",
-    "@vitest/coverage-v8": "^4.1.2",
+    "@types/node": "26.1.2",
+    "@types/vscode": "1.125.0",
+    "@vitest/coverage-v8": "^4.1.10",
     "esbuild": "0.28.1",
     "npm-run-all": "4.1.5",
-    "oxfmt": "0.42.0",
-    "oxlint": "1.58.0",
-    "typescript": "6.0.2",
-    "vitest": "4.1.2"
+    "oxfmt": "0.62.0",
+    "oxlint": "1.77.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
   },
   "contributes": {
     "commands": [
@@ -123,18 +123,10 @@
     }
   },
   "icon": "images/icon.png",
+  "packageManager": "pnpm@11.19.0",
   "engines": {
     "node": "25.3.0",
-    "pnpm": "10.32.1",
+    "pnpm": "11.19.0",
     "vscode": "1.110.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion": "1.1.13",
-      "picomatch": "4.0.4",
-      "postcss": "8.5.10",
-      "shell-quote": "1.8.4",
-      "vite": "8.0.16"
-    }
   }
 }
