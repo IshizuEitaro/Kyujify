@@ -123,10 +123,10 @@
     }
   },
   "icon": "images/icon.png",
-  "packageManager": "pnpm@11.19.0",
+  "packageManager": "pnpm@11.28.6",
   "engines": {
-    "node": "25.3.0",
-    "pnpm": "11.19.0",
+    "node": "24.22.1",
+    "pnpm": "11.28.6",
     "vscode": "1.110.0"
   }
 }
